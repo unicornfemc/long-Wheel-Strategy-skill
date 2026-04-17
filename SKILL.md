@@ -1,23 +1,25 @@
 ---
 name: 长期期权滚轮策略
 description: |
-  基于一年期长期期权（LEAPS）的滚轮收益增强策略（The Wheel Strategy）跨市场标的筛选与执行框架。
-  触发：当用户提到滚轮策略、Wheel Strategy、一年期期权、LEAPS、长期期权滚轮策略、卖出现金担保看跌期权、Covered Call循环时使用。
-  核心：使用一年期LEAPS期权（约365天到期），而非短期（1-3个月）期权。
-  ⚠️ 注意：本skill专为"一年期长期期权"设计，不推荐短期期权滚轮。
-  Keywords: 滚轮策略, Wheel Strategy, LEAPS, 一年期期权, Cash-Secured Put, Covered Call,
-  长期期权滚轮策略, KWEB, MCHI, 510300, APY, P/S比率, 隐含波动率百分位
-version: "2.0"
+  基于长期期权的滚轮收益增强策略（The Wheel Strategy）跨市场标的筛选与执行框架。
+  触发：当用户提到滚轮策略、Wheel Strategy、LEAPS、长期期权、卖出现金担保看跌期权、Covered Call循环时使用。
+  核心：使用9-15个月长期期权（不局限于365天），重点是期权信息真实可查。
+  市场覆盖：美股（KWEB/MCHI/QQQ/IWM/SPY）+ A股（510300/510050/159915/510500/588050）。
+  ⚠️ 注意：本skill不推荐短期（1-3个月）期权滚轮，强调期权链真实可查。
+  Keywords: 滚轮策略, Wheel Strategy, LEAPS, 长期期权, Cash-Secured Put, Covered Call,
+  长期期权滚轮策略, KWEB, MCHI, 510300, 510050, 159915, QQQ, IWM, APY, P/S比率, 隐含波动率
+version: "3.0"
 author: Alex（基于 alexma-invest v2.1 + PDF策略白皮书蒸馏）
 tags: [options, wheel-strategy, LEAPS, ETF, cross-market, income-strategy, long-term-options]
 data_source: market_data.json
 data_check:
   freshness_required_days: 7
   stale_warning: "⚠️ 数据已超过7天，请联网重新搜索最新IV和价格后再执行！"
+  change_log: "v3.0: 期限灵活化(9-15个月)、扩展美股ETF(QQQ/IWM/SPY)、扩展A股ETF(159915/588050/510500)、修正YINN价格"
 references:
-  - calculate_wheel_metrics.py: 一年期期权权利金估算、评分计算、仓位规划工具脚本
+  - calculate_wheel_metrics.py: 期权权利金估算、评分计算、仓位规划工具脚本
   - references/: 跨市场调研参考资料（美股/港股/A股）
-  - market_data.json: 一年期期权链数据快照（含OCC格式示例，到期日约365天后）
+  - market_data.json: 长期期权链数据快照（含OCC格式示例，到期日9-15个月）
 ---
 
 # 长期期权滚轮策略 · 一年期LEAPS核心版
@@ -39,7 +41,7 @@ references:
 | 资金占用 | 短 | **长（约1年）** |
 | 适合人群 | 短线交易者 | **长期资金配置者（1-2年周期）** |
 
-**SKILL.md v1.0的错误**：曾错误推荐6个月/3个月短期期权，已在v2.0中完全修正。
+**SKILL.md v2.0的调整**：期权期限从"严格365天"放宽为"9-15个月灵活期限"，重点是期权链真实可查。
 
 ---
 
