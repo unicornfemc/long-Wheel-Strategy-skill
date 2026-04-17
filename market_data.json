@@ -18,7 +18,7 @@
         "leveraged": false,
         "option_chain_sample": {
           "put_80_delta": {
-            "description": "KWEB 1-year LEAPS Put (OTM, delta≈0.20-0.30)",
+            "description": "KWEB 1-year LEAPS Put (OTM, delta≈0.30-0.40)",
             "strike_pct": 0.8,
             "strike_price": 24.08,
             "expiry_months": 12,
@@ -29,7 +29,7 @@
             "action": "卖出Cash-Secured Put，行权价$24.08（现价×80%），收取权利金约$2.86/股（P/S≈9.5%，APY≈9.5%）"
           },
           "call_130_delta": {
-            "description": "KWEB 1-year LEAPS Covered Call (OTM, delta≈0.20-0.30)",
+            "description": "KWEB 1-year LEAPS Covered Call (OTM, delta≈0.30-0.40)",
             "strike_pct": 1.3,
             "strike_price": 39.13,
             "expiry_months": 12,
@@ -51,7 +51,7 @@
         "leveraged": false,
         "option_chain_sample": {
           "put_80_delta": {
-            "description": "MCHI 1-year LEAPS Put (OTM, delta≈0.20-0.30)",
+            "description": "MCHI 1-year LEAPS Put (OTM, delta≈0.30-0.40)",
             "strike_pct": 0.8,
             "strike_price": 46.95,
             "expiry_months": 12,
@@ -62,7 +62,7 @@
             "action": "卖出Cash-Secured Put，行权价$46.95（现价×80%），收取权利金约$2.35/股（P/S≈7.8%，APY≈7.8%）"
           },
           "call_130_delta": {
-            "description": "MCHI 1-year LEAPS Covered Call (OTM, delta≈0.20-0.30)",
+            "description": "MCHI 1-year LEAPS Covered Call (OTM, delta≈0.30-0.40)",
             "strike_pct": 1.3,
             "strike_price": 76.3,
             "expiry_months": 12,
@@ -84,7 +84,7 @@
         "leveraged": false,
         "option_chain_sample": {
           "put_80_delta": {
-            "description": "FXI 1-year LEAPS Put (OTM, delta≈0.20-0.30)",
+            "description": "FXI 1-year LEAPS Put (OTM, delta≈0.30-0.40)",
             "strike_pct": 0.8,
             "strike_price": 29.78,
             "expiry_months": 12,
@@ -95,7 +95,7 @@
             "action": "卖出Cash-Secured Put，行权价$29.78（现价×80%），收取权利金约$1.49/股（P/S≈6.5%，APY≈6.5%，略低于7%门槛）"
           },
           "call_130_delta": {
-            "description": "FXI 1-year LEAPS Covered Call (OTM, delta≈0.20-0.30)",
+            "description": "FXI 1-year LEAPS Covered Call (OTM, delta≈0.30-0.40)",
             "strike_pct": 1.3,
             "strike_price": 48.4,
             "expiry_months": 12,

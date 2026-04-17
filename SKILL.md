@@ -120,7 +120,7 @@ FXI ASHR long-term options premium, China tech ETF 12-month options
 | **P/S比率**（期权价格乘数）| P/S = 期权权利金 / 行权价 ≥ 7% | 一年期期权核心筛选门槛 |
 | **APY**（年化权利金收益率）| APY = (权利金 / 行权价) × (365 / 剩余天数) ≥ 7% | 衡量"收租效率" |
 | **IV百分位**（IV Rank）| IV处于历史30%-80%分位 | 避免IV过高（>80%易反转）或过低（<30%收益不足）|
-| **Delta** | 优先选择Delta 0.2-0.3区间 | 平衡被行权概率与收益空间 |
+| **Delta** | 优先选择Delta 0.3-0.4区间 | 平衡被行权概率与收益空间 |
 | **IV-RV溢价** | IV - RV ≥ 2% | 确保存在稳定波动率溢价 |
 
 #### 一年期Put权利金估算公式
@@ -131,7 +131,7 @@ FXI ASHR long-term options premium, China tech ETF 12-month options
 权利金 ≈ IV × 行权价 × σ × √(T) × N'(d1)（Black-Scholes近似）
 
 简化估算（一年期）：
-APY ≈ IV × 0.40（OTM Put，行权价=现价×0.80，Delta≈0.20-0.30）
+APY ≈ IV × 0.50（OTM Put，行权价=现价×0.80，Delta≈0.30-0.40）
 示例：IV=38%，APY ≈ 38% × 0.40 = 15.2%
 ```
 
@@ -153,9 +153,9 @@ python3 calculate_wheel_metrics.py score --symbol KWEB --name "中概互联网ET
 |------|--------|---------|
 | **到期时间** | **约365天（一年期LEAPS）** | PDF核心定位 |
 | **Put行权价** | 当前价 × **0.80**（低于现价20%）| PDF 4.1：行权价低于现价20% |
-| **Put Delta** | **-0.2 至 -0.3** | PDF 4.6：Delta-0.2至-0.3 |
+| **Put Delta** | **-0.3 至 -0.4** | PDF 4.6：Delta-0.3至-0.4 |
 | **CC行权价** | 当前价（或成本价）× **1.30**（高于现价30%）| PDF 4.1：行权价高于现价30% |
-| **CC Delta** | **0.2 至 0.3** | PDF 4.6：Delta 0.2至0.3 |
+| **CC Delta** | **0.3 至 0.4** | PDF 4.6：Delta 0.3至0.4 |
 | **保证金占用上限** | 总资金 ≤ 65% | 同v1.0 |
 | **单标的仓位上限** | 总资金 ≤ 20% | PDF 4.6：分散3-5只，单一≤20% |
 
@@ -176,7 +176,7 @@ python3 calculate_wheel_metrics.py score --symbol KWEB --name "中概互联网ET
 第四步（趋势）：近6个月涨幅≤40%，RSI(14日)≤75
   └─ 月均涨幅≥8%→暂停开仓
 
-第五步（期权性价比）：P/S比率≥7%，APY≥7%，Delta区间0.2-0.3
+第五步（期权性价比）：P/S比率≥7%，APY≥7%，Delta区间0.3-0.4
   └─ 不满足→不推荐
 ```
 
@@ -243,7 +243,7 @@ python3 calculate_wheel_metrics.py score --symbol KWEB --name "中概互联网ET
 | **期权代码（OCC示例）** | `[SYMBOL]260417P00XXX000`（到期日=YYYY0417，约1年后）|
 | **到期日** | `[当前年份]年XX月XX日（约365天后）` |
 | **行权价** | `[当前价 × 0.80]`（低于现价20%）|
-| **Delta** | -0.2 至 -0.3（虚值Put）|
+| **Delta** | -0.3 至 -0.4（虚值Put）|
 | **标的价格参考** | `[当前价格]` |
 | **预估权利金（P/S）** | `[~X.XX/股]` |
 | **年化权利金率（APY）** | `[~XX%]` |
@@ -258,7 +258,7 @@ python3 calculate_wheel_metrics.py score --symbol KWEB --name "中概互联网ET
 | **期权代码（OCC示例）** | `[SYMBOL]260417C00YYY000` |
 | **到期日** | `[同一年期Put到期日]` |
 | **行权价** | `[成本价或现价 × 1.30]`（高于成本价30%）|
-| **Delta** | 0.2 至 0.3（中度虚值Call）|
+| **Delta** | 0.3 至 0.4（中度虚值Call）|
 | **预估权利金** | `[~X.XX/股]` |
 | **年化增强收益（APY）** | `[~XX%]` |
 
