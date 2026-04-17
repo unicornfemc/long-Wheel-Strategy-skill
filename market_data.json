@@ -1,0 +1,211 @@
+{
+  "_meta": {
+    "last_updated": "2026-04-17",
+    "update_required_days": 7,
+    "note": "每次使用前请联网验证数据是否过期（>7天必须更新）",
+    "sources": "IBKR/TD Ameritrade/富途牛牛实时期权链"
+  },
+  "us_etfs": {
+    "note": "美股期权为AMEX/NYSE ARCA上市，需使用IBKR等平台查询实时期权链",
+    "etfs": [
+      {
+        "symbol": "KWEB",
+        "name": "中概互联网ETF",
+        "current_price": 30.10,
+        "iv": 38.0,
+        "iv_rank_note": "历史区间中高位，当前IV>40%为最佳入场窗口",
+        "option_volume_estimate": 5000,
+        "leveraged": false,
+        "option_chain_sample": {
+          "put_75_delta": {
+            "description": "KWEB 6-month Put (OTM, delta≈0.25)",
+            "strike_pct": 0.75,
+            "strike_price": 22.58,
+            "expiry_months": 6,
+            "annualized_premium_rate": 15.2,
+            "put_symbol_example": "KWEB250516P00022500",
+            "expiry": "2025-05-16",
+            " OCC_format_note": "TICKER+YYMMDD+C/P+STRIKE(8位,不足补0,strike×1000)",
+            "action": "卖出Cash-Secured Put，行权价$22.58，收到权利金约$3.43/股"
+          },
+          "call_110_delta": {
+            "description": "KWEB 6-month Covered Call (OTM, delta≈0.40)",
+            "strike_pct": 1.10,
+            "strike_price": 33.11,
+            "expiry_months": 6,
+            "annualized_premium_rate": 5.5,
+            "call_symbol_example": "KWEB250516C00033000",
+            "expiry": "2025-05-16",
+            "action": "持有KWEB后卖出Covered Call，行权价$33.11，收到权利金约$1.38/股"
+          }
+        }
+      },
+      {
+        "symbol": "MCHI",
+        "name": "MSCI中国ETF",
+        "current_price": 58.69,
+        "iv": 30.0,
+        "iv_rank_note": "历史区间中位，IV>40%时权利金更丰厚",
+        "option_volume_estimate": 3000,
+        "leveraged": false,
+        "option_chain_sample": {
+          "put_75_delta": {
+            "description": "MCHI 6-month Put (OTM, delta≈0.25)",
+            "strike_pct": 0.75,
+            "strike_price": 44.02,
+            "expiry_months": 6,
+            "annualized_premium_rate": 12.0,
+            "put_symbol_example": "MCHI250516P00044000",
+            "expiry": "2025-05-16",
+            "action": "卖出Cash-Secured Put，行权价$44.02，收到权利金约$3.29/股"
+          },
+          "call_110_delta": {
+            "description": "MCHI 6-month Covered Call (OTM, delta≈0.40)",
+            "strike_pct": 1.10,
+            "strike_price": 64.56,
+            "expiry_months": 6,
+            "annualized_premium_rate": 4.3,
+            "call_symbol_example": "MCHI250516C00065000",
+            "expiry": "2025-05-16",
+            "action": "持有MCHI后卖出Covered Call，行权价$64.56，收到权利金约$2.53/股"
+          }
+        }
+      },
+      {
+        "symbol": "FXI",
+        "name": "中国大盘ETF",
+        "current_price": 37.23,
+        "iv": 25.0,
+        "iv_rank_note": "IV偏低，建议缩短周期至3个月滚动",
+        "option_volume_estimate": 8000,
+        "leveraged": false,
+        "option_chain_sample": {
+          "put_75_delta": {
+            "description": "FXI 3-month Put (OTM, delta≈0.25) — 短周期版本",
+            "strike_pct": 0.75,
+            "strike_price": 27.92,
+            "expiry_months": 3,
+            "annualized_premium_rate": 8.0,
+            "put_symbol_example": "FXI250720P00028000",
+            "expiry": "2025-07-18",
+            "action": "卖出Cash-Secured Put，行权价$27.92，收到权利金约$0.70/股（3个月）"
+          },
+          "call_110_delta": {
+            "description": "FXI 3-month Covered Call",
+            "strike_pct": 1.10,
+            "strike_price": 40.95,
+            "expiry_months": 3,
+            "annualized_premium_rate": 3.6,
+            "call_symbol_example": "FXI250720C00041000",
+            "expiry": "2025-07-18",
+            "action": "持有后卖出Covered Call，行权价$40.95，收到权利金约$1.00/股（3个月）"
+          }
+        }
+      },
+      {
+        "symbol": "ASHR",
+        "name": "沪深300ETF（美股）",
+        "current_price": 34.50,
+        "iv": 20.0,
+        "iv_rank_note": "IV<25%，权利金不足，建议观望或换标的",
+        "option_volume_estimate": 2000,
+        "leveraged": false,
+        "wheel_status": "NOT_SUITABLE",
+        "reason": "IV=20%<25%硬约束"
+      },
+      {
+        "symbol": "YINN",
+        "name": "3x做多中国ETF",
+        "current_price": 30.00,
+        "iv": 55.0,
+        "iv_rank_note": "IV极高，但3x杠杆ETF不适合长期持有",
+        "option_volume_estimate": 1000,
+        "leveraged": true,
+        "leverage_ratio": 3,
+        "wheel_status": "NOT_SUITABLE",
+        "reason": "3x杠杆ETF，-1.5%/日时间衰减，Wheel不适合"
+      }
+    ]
+  },
+  "hk_etfs": {
+    "note": "港交所目前无ETF场内期权（盈富基金/恒生科技均无），不适用Wheel Strategy",
+    "etfs": [
+      {
+        "symbol": "02800.HK",
+        "name": "盈富基金",
+        "current_price": 26.00,
+        "vhsi": 20,
+        "has_etf_options": false,
+        "wheel_status": "NOT_SUITABLE",
+        "reason": "港交所无ETF场内期权，指数期权均为现金结算欧式，无法实现实物交割"
+      },
+      {
+        "symbol": "02828.HK",
+        "name": "恒生国企",
+        "current_price": 87.00,
+        "vhsi": 20,
+        "has_etf_options": false,
+        "wheel_status": "NOT_SUITABLE",
+        "reason": "同上"
+      },
+      {
+        "symbol": "03033.HK",
+        "name": "南方恒生科技",
+        "current_price": 6.00,
+        "vhsi": 37,
+        "has_etf_options": false,
+        "wheel_status": "NOT_SUITABLE",
+        "reason": "无ETF期权，VHSI=37%仅反映指数波幅，无法执行Wheel"
+      }
+    ],
+    "替代路径": "通过美股FXI/KWEB/MCHI替代港股ETF执行Wheel"
+  },
+  "cn_etfs": {
+    "note": "A股ETF有场内期权（上交所/深交所），但需50万+开户+期权考试",
+    "准入门槛": "股票账户50万市值 + 期权考试三级 + 模拟交易经历",
+    "etfs": [
+      {
+        "symbol": "510300",
+        "name": "沪深300ETF（上交所）",
+        "current_price": 4.74,
+        "iv_low": 20.0,
+        "iv_high": 25.0,
+        "premium_rate_estimate": "10-16%",
+        "contract_multiplier": 10000,
+        "step": "1.00元",
+        "has_options": true,
+        "option_exchange": "上交所",
+        "wheel_status": "SUITABLE_IF_QUALIFIED",
+        "condition": "需50万+开户+期权考试"
+      },
+      {
+        "symbol": "510050",
+        "name": "上证50ETF（上交所）",
+        "current_price": 2.99,
+        "iv_low": 18.0,
+        "iv_high": 22.0,
+        "premium_rate_estimate": "12-20%",
+        "contract_multiplier": 10000,
+        "step": "0.001元",
+        "has_options": true,
+        "option_exchange": "上交所",
+        "wheel_status": "SUITABLE_IF_QUALIFIED",
+        "condition": "需50万+开户+期权考试"
+      },
+      {
+        "symbol": "159845",
+        "name": "中证1000ETF（深交所）",
+        "current_price": 2.60,
+        "iv_low": 22.0,
+        "iv_high": 28.0,
+        "premium_rate_estimate": "10-18%",
+        "contract_multiplier": 10000,
+        "step": "0.001元",
+        "has_options": true,
+        "option_exchange": "深交所",
+        "wheel_status": "SUITABLE_IF_QUALIFIED",
+        "condition": "需50万+开户+期权考试"
+      }
+    ]
+  }
+}

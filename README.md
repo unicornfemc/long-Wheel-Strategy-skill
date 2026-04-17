@@ -90,16 +90,18 @@ Step 4: 输出Top 5报告 + 仓位配置建议
 ## File Structure | 目录结构
 
 ```
-长期期权滚轮策略-skill/
-├── SKILL.md                    # 核心技能文件
-├── README.md                   # 中英双语说明文档
-├── references/                 # 调研参考资料
-│   ├── 01-us-market.md        # 美股市场数据
-│   ├── 02-hk-market.md        # 港股市场数据
-│   ├── 03-cn-market.md        # A股市场数据
-│   ├── 04-quant-indicators.md  # 量化指标计算
-│   └── 05-final-report.md     # 综合分析报告
-└── .skill.yaml                 # 技能元数据
+long-Wheel-Strategy-skill/
+├── SKILL.md                        # 核心技能文件 / Core skill file
+├── README.md                       # 中英双语说明文档 / Bilingual documentation
+├── market_data.json                # 市场数据快照（含期权链示例）/ Market data snapshot (incl. option chain samples)
+├── calculate_wheel_metrics.py      # 权利金估算与评分计算工具 / Premium estimation & scoring calculator
+├── test-prompts.json               # 测试用例集 / Test prompt set
+└── references/                     # 调研参考资料 / Research reference materials
+    ├── 01-us-market.md            # 美股市场数据 / US Market data
+    ├── 02-hk-market.md            # 港股市场数据 / HK Market data
+    ├── 03-cn-market.md            # A股市场数据 / CN Market data
+    ├── 04-quant-indicators.md     # 量化指标计算 / Quantitative indicators
+    └── 05-final-report.md         # 综合分析报告 / Final analysis report
 ```
 
 ---
